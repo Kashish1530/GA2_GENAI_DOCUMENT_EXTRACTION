@@ -8,7 +8,7 @@ def test_date_normalization_matches_different_formats():
 
 
 def test_amount_normalization_handles_symbols_commas_and_tolerance():
-    assert fields_match("total_amount", "$1,250.50", "1250.5") is True
+    assert fields_match("total_amount", "$1,250.50", "1250.5") is True 
     assert fields_match("tax_amount", "180.00", "180.01") is True
     assert fields_match("total_amount", "1250.50", "1255.00") is False
 
