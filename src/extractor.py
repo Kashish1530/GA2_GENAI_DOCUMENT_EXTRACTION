@@ -76,7 +76,7 @@ def _call_llm(client, model, messages):
 
 def _run_with_retry(client, model, messages, filename):
     last_error = None
-    # One initial attempt plus one corrective retry on invalid JSON or schema mismatch.
+    # One initial attempt plus one corrective retry on invalid JSON or schema mismatch
     for attempt in range(2):
         raw_output = _call_llm(client, model, messages)
         try:
