@@ -89,7 +89,7 @@ def _load_pdf(path: Path):
             text=digital_text,
         )
 
-    # Fall back to rendering pages and running OCR for scanned/image-only PDFs.
+    # Fall back to rendering pages and running OCR for scanned/image-only PDFs
     try:
         pdf_doc = pdfium.PdfDocument(str(path))
     except Exception as exc:
