@@ -1,0 +1,13 @@
+sample 23 render/save: 'str' object has no attribute 'get'
+
+Traceback (most recent call last):
+  File "C:\Users\bukaj\Documents\Bakalarka\ctuthesis-master\ctuthesis-master\invoice_app\callbacks.py", line 1230, in _run_dataset_job
+    html_str = build_html_export(payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bukaj\Documents\Bakalarka\ctuthesis-master\ctuthesis-master\invoice_app\render.py", line 678, in build_html_export
+    fields_html = "".join(
+                  ^^^^^^^^
+  File "C:\Users\bukaj\Documents\Bakalarka\ctuthesis-master\ctuthesis-master\invoice_app\render.py", line 680, in <genexpr>
+    f.get("label", ""),
+    ^^^^^
+AttributeError: 'str' object has no attribute 'get'
