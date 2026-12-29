@@ -72,28 +72,28 @@ Blank values, `None`, and `MISSING` all normalise to missing and match each othe
 
 ## Results (`python -m src.score` & `python -m src.compare`)
 
-Because no `ground_truth.csv` was included in the workspace, 20 representative documents (`d1`–`d8`, `s1`–`s6`, `invoice_photo_1`–`invoice_photo_6`) were manually keyed directly from the source PDFs/images into `ground_truth.csv` before running scoring.
+Because no `ground_truth.csv` was included in the workspace, 21 representative documents (`d1`–`d8`, `s1`–`s6`, `invoice_photo_1`–`invoice_photo_6`, and `delivery_note_1.pdf`) were manually keyed directly from the source PDFs/images into `ground_truth.csv` before running scoring.
 
-Latest batch run (Text+OCR: `openai/gpt-oss-120b` via Groq + Tesseract v5.4.0): **28/31 extracted**, **3 failed/skipped** (`error1.txt`, `error2.txt`, and blurred `error3.png`), **14 fields queued for human review**.
+Latest batch run (Text+OCR: `openai/gpt-oss-120b` via Groq + Tesseract v5.4.0): **29/32 extracted**, **3 failed/skipped** (`error1.txt`, `error2.txt`, and blurred `error3.png`), **14 fields queued for human review**.
 
 | Field | Text+OCR | Vision (`qwen/qwen3.8-27b`) | Delta | Rule |
 |---|---:|---:|---:|---|
-| `document_type` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `normalised_enum` |
-| `invoice_number` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `exact_case_insensitive` |
-| `invoice_date` | 17/20 (85.0%) | 17/20 (85.0%) | +0.0% | `normalised_date` |
-| `due_date` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `normalised_date` |
-| `vendor_name` | 19/20 (95.0%) | 20/20 (100.0%) | +5.0% | `normalised_text` |
-| `customer_name` | 19/20 (95.0%) | 20/20 (100.0%) | +5.0% | `normalised_text` |
-| `currency` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `iso_currency` |
-| `tax_amount` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `amount_tol_0.01` |
-| `total_amount` | 20/20 (100.0%) | 20/20 (100.0%) | +0.0% | `amount_tol_0.01` |
+| `document_type` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `normalised_enum` |
+| `invoice_number` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `exact_case_insensitive` |
+| `invoice_date` | 18/21 (85.7%) | 18/21 (85.7%) | +0.0% | `normalised_date` |
+| `due_date` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `normalised_date` |
+| `vendor_name` | 20/21 (95.2%) | 21/21 (100.0%) | +4.8% | `normalised_text` |
+| `customer_name` | 20/21 (95.2%) | 21/21 (100.0%) | +4.8% | `normalised_text` |
+| `currency` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `iso_currency` |
+| `tax_amount` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `amount_tol_0.01` |
+| `total_amount` | 21/21 (100.0%) | 21/21 (100.0%) | +0.0% | `amount_tol_0.01` |
 
 ## Weakest Fields & Notes
 
-- **`invoice_date` (17/20, 85.0% on both Text+OCR and Vision)**:
+- **`invoice_date` (18/21, 85.7% on both Text+OCR and Vision)**:
   - Text+OCR missed `s1.pdf` (`09/07/2016` -> `2016-07-09`), `s2.pdf` (Tesseract split the leading `1` off `12/19/2016`, emitting `L` earlier and `2/19/2016` later -> `2016-02-19`), and `s4.pdf` (`05/11/2021` -> `2021-11-05`).
   - Vision fixed the OCR digit drop on `s2.pdf` (`2016-12-19`) but still flipped ambiguous `MM/DD/YYYY` dates on `s1.pdf`, `s3.pdf` (`04/06/2012` -> `2012-06-04`), and `s4.pdf`.
-- **`vendor_name` & `customer_name` (19/20, 95.0% on Text+OCR; 20/20 on Vision)**:
+- **`vendor_name` & `customer_name` (20/21, 95.2% on Text+OCR; 21/21 on Vision)**:
   - On `invoice_photo_6.jpg`, Tesseract flattened the two-column header onto single lines (`Seller: Client:` / `Navarro, Nguyen and Peters Frost PLC`), so Text+OCR concatenated both into `vendor_name` and left `customer_name` as `MISSING` (flagged in `review_queue.csv`). Vision read the columns visually and got both right.
 - **New blurred PNG test (`error3.png`)**:
   - Tesseract extracted only 16 garbled characters (`mean confidence 0.32`), so `loader.py` cleanly rejected and logged it to `outputs/batch_errors.log`.
