@@ -73,6 +73,3 @@ Batch run (`openai/gpt-oss-120b` + Tesseract 5.4.0): 29/32 extracted, 3 skipped 
 - `error1.txt` and `error2.txt` are Python traceback text files and get skipped cleanly.
 - `parse_flexible_date` defaults ambiguous slash dates to `DD/MM/YYYY` to match the unit test, while the extraction prompt asks for ISO `YYYY-MM-DD` (converting `MM/DD/YYYY`).
 
-## AI Use Note
-
-Used an AI coding assistant for boilerplate, debugging OCR/decimal edge cases, the vision comparison script, the Streamlit review page, tests, and drafting docs.
