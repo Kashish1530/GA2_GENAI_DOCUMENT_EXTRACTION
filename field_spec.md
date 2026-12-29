@@ -1,5 +1,5 @@
 # Field Spec (GA-2)
-
+ 
 The 9 header fields extracted from every invoice or delivery note in `documents/`, plus nested `line_items` stored in JSON.
 
 ## Header Fields
