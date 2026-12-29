@@ -5,7 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.config import (
-    BATCH_ERROR_LOG_PATH,
+    BATCH_ERROR_LOG_PATH, 
     DOCUMENTS_DIR,
     EXTRACTED_JSON_PATH,
     MISSING_MARKER,
