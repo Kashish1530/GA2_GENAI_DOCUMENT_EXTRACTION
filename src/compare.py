@@ -12,7 +12,7 @@ from src.config import (
 from src.extractor import build_client, extract_invoice_vision
 from src.loader import render_page_image
 from src.schema import INVOICE_FIELDS
-from src.score import evaluate_predictions
+from src.score import evaluate_predictions 
 
 
 def _write_csv(path: Path, fieldnames, rows):
