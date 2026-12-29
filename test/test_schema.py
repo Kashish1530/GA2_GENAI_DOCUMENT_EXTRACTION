@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+from PIL import Image
 import pytest
 from pydantic import ValidationError
 
-from src.extractor import ExtractionError, extract_invoice
+from src.extractor import ExtractionError, extract_invoice, extract_invoice_vision
 from src.loader import DocumentLoadError, LoadedDocument, load_document
 from src.pipeline import build_review_items
 from src.schema import InvoiceExtraction, parse_decimal_amount, parse_flexible_date
@@ -163,3 +164,35 @@ def test_extract_invoice_raises_after_second_failure() -> None:
     with pytest.raises(ExtractionError):
         extract_invoice(doc, client=client)  # type: ignore[arg-type]
     assert client.chat.completions.calls == 2
+
+
+def test_line_items_parse_european_decimals_and_serialize_json() -> None:
+    record = InvoiceExtraction.model_validate(
+        _valid_payload(
+            line_items=[
+                {
+                    "description": "Gameboy Pocket",
+                    "quantity": "3,00",
+                    "unit_price": "85,00",
+                    "line_total": "280,50",
+                }
+            ]
+        )
+    )
+    assert len(record.line_items) == 1
+    assert record.line_items[0].quantity == Decimal("3.00")
+    assert record.line_items[0].line_total == Decimal("280.50")
+
+    json_row = record.to_json_record("s1.pdf", "scanned_pdf", 0.91)
+    assert json_row["filename"] == "s1.pdf"
+    assert json_row["line_items"][0]["description"] == "Gameboy Pocket"  # type: ignore[index]
+
+
+def test_extract_invoice_vision_returns_validated_record() -> None:
+    good_json = json.dumps(_valid_payload())
+    client = _stub_client([good_json])
+    img = Image.new("RGB", (64, 64), color="white")
+
+    result = extract_invoice_vision(img, "s1.pdf", client=client)  # type: ignore[arg-type]
+    assert result.invoice_number == "INV-2024005"
+    assert client.chat.completions.calls == 1

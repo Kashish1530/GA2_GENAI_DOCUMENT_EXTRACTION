@@ -127,6 +127,21 @@ def _load_pdf(path: Path) -> LoadedDocument:
     )
 
 
+def render_page_image(path: Path, page_index: int = 0, scale: float = 2.0) -> Image.Image:
+    """Render the first page of a PDF or open an image file as an RGB PIL Image."""
+    ext = path.suffix.lower()
+    if ext == ".pdf":
+        pdf_doc = pdfium.PdfDocument(str(path))
+        try:
+            return pdf_doc[page_index].render(scale=scale).to_pil().convert("RGB")
+        finally:
+            pdf_doc.close()
+    if ext in SUPPORTED_EXTENSIONS:
+        with Image.open(path) as img:
+            return ImageOps.exif_transpose(img).convert("RGB")
+    raise DocumentLoadError(f"Unsupported file extension: {ext or '<none>'}")
+
+
 def _load_image(path: Path) -> LoadedDocument:
     try:
         with Image.open(path) as img:
@@ -135,8 +150,11 @@ def _load_image(path: Path) -> LoadedDocument:
     except (UnidentifiedImageError, OSError) as exc:
         raise DocumentLoadError(f"Corrupt or unreadable image: {exc}") from exc
 
-    if not text:
-        raise DocumentLoadError("No text extracted from image via OCR")
+    if len(text) < MIN_DIGITAL_TEXT_CHARS:
+        conf_note = f"{mean_conf:.2f}" if mean_conf is not None else "n/a"
+        raise DocumentLoadError(
+            f"Image unreadable via OCR (extracted {len(text)} chars, mean confidence {conf_note})"
+        )
 
     return LoadedDocument(
         path=path,

@@ -1,4 +1,5 @@
 import csv
+import json
 import logging
 from pathlib import Path
 from typing import Optional
@@ -8,6 +9,7 @@ from src.config import (
     CONFIDENCE_THRESHOLD,
     DOCUMENTS_DIR,
     EXTRACTED_CSV_PATH,
+    EXTRACTED_JSON_PATH,
     OUTPUTS_DIR,
     REVIEW_QUEUE_PATH,
 )
@@ -96,6 +98,7 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) ->
 def run_batch(
     documents_dir: Path = DOCUMENTS_DIR,
     output_csv: Path = EXTRACTED_CSV_PATH,
+    output_json: Path = EXTRACTED_JSON_PATH,
     review_csv: Path = REVIEW_QUEUE_PATH,
     error_log: Path = BATCH_ERROR_LOG_PATH,
 ) -> tuple[list[dict[str, str]], list[tuple[str, str]]]:
@@ -105,6 +108,7 @@ def run_batch(
     files = discover_documents(documents_dir)
 
     extracted_rows: list[dict[str, str]] = []
+    json_records: list[dict[str, object]] = []
     review_rows: list[dict[str, str]] = []
     failed_files: list[tuple[str, str]] = []
 
@@ -125,6 +129,13 @@ def run_batch(
             continue
 
         extracted_rows.append(extraction.to_csv_row(doc.filename))
+        json_records.append(
+            extraction.to_json_record(
+                doc.filename,
+                doc.source_type,
+                ocr_mean_confidence=doc.ocr_mean_confidence,
+            )
+        )
         review_rows.extend(
             build_review_items(
                 doc.filename,
@@ -133,9 +144,11 @@ def run_batch(
                 ocr_mean_confidence=doc.ocr_mean_confidence,
             )
         )
-        print(f"[OK]   {doc.filename} ({doc.source_type})")
+        print(f"[OK]   {doc.filename} ({doc.source_type}, {len(extraction.line_items)} items)")
 
     _write_csv(output_csv, ["filename", *INVOICE_FIELDS], extracted_rows)
+    output_json.parent.mkdir(parents=True, exist_ok=True)
+    output_json.write_text(json.dumps(json_records, indent=2), encoding="utf-8")
     _write_csv(review_csv, REVIEW_COLUMNS, review_rows)
 
     print(
@@ -143,6 +156,7 @@ def run_batch(
         f"{len(failed_files)} failed/skipped, {len(review_rows)} field(s) queued for review."
     )
     print(f"Extracted CSV : {output_csv}")
+    print(f"Extracted JSON: {output_json}")
     print(f"Review queue  : {review_csv}")
     print(f"Error log     : {error_log}")
     if failed_files:

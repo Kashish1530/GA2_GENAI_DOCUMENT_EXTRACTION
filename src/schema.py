@@ -113,6 +113,26 @@ class FieldConfidence(BaseModel):
     total_amount: float = Field(ge=0.0, le=1.0)
 
 
+class LineItem(BaseModel):
+    description: str = Field(min_length=1)
+    quantity: Optional[Decimal] = None
+    unit_price: Optional[Decimal] = None
+    line_total: Optional[Decimal] = None
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def clean_description(cls, value: object) -> str:
+        text = str(value).strip() if value is not None else ""
+        if not text:
+            raise ValueError("line item description cannot be empty")
+        return text
+
+    @field_validator("quantity", "unit_price", "line_total", mode="before")
+    @classmethod
+    def validate_item_numbers(cls, value: object) -> Optional[Decimal]:
+        return parse_decimal_amount(value)
+
+
 class InvoiceExtraction(BaseModel):
     document_type: Literal["invoice", "delivery_note"]
     invoice_number: Optional[str] = None
@@ -123,6 +143,7 @@ class InvoiceExtraction(BaseModel):
     currency: str = Field(min_length=3, max_length=3)
     tax_amount: Optional[Decimal] = None
     total_amount: Decimal
+    line_items: list[LineItem] = Field(default_factory=list)
     confidence: FieldConfidence
 
     @field_validator("document_type", mode="before")
@@ -192,3 +213,19 @@ class InvoiceExtraction(BaseModel):
             else:
                 row[field_name] = str(val)
         return row
+
+    def to_json_record(
+        self,
+        filename: str,
+        source_type: str,
+        ocr_mean_confidence: Optional[float] = None,
+    ) -> dict[str, object]:
+        data = self.model_dump(mode="json")
+        return {
+            "filename": filename,
+            "source_type": source_type,
+            "ocr_mean_confidence": (
+                round(ocr_mean_confidence, 4) if ocr_mean_confidence is not None else None
+            ),
+            **data,
+        }
