@@ -3,7 +3,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 from types import SimpleNamespace
-
+ 
 from PIL import Image
 import pytest
 from pydantic import ValidationError
