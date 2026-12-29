@@ -2,7 +2,6 @@ import csv
 import json
 import logging
 from pathlib import Path
-from typing import Optional
 
 from src.config import (
     BATCH_ERROR_LOG_PATH,
@@ -14,7 +13,7 @@ from src.config import (
     REVIEW_QUEUE_PATH,
 )
 from src.extractor import ExtractionError, build_client, extract_invoice
-from src.loader import DocumentLoadError, SourceType, discover_documents, load_document
+from src.loader import DocumentLoadError, discover_documents, load_document
 from src.schema import INVOICE_FIELDS, InvoiceExtraction
 
 REVIEW_COLUMNS = [
@@ -27,7 +26,7 @@ REVIEW_COLUMNS = [
 ]
 
 
-def _setup_error_logger(log_path: Path) -> logging.Logger:
+def _setup_error_logger(log_path: Path):
     log_path.parent.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("ga2_batch")
     logger.setLevel(logging.INFO)
@@ -39,14 +38,14 @@ def _setup_error_logger(log_path: Path) -> logging.Logger:
 
 
 def build_review_items(
-    filename: str,
+    filename,
     extraction: InvoiceExtraction,
-    source_type: SourceType,
-    ocr_mean_confidence: Optional[float] = None,
-    threshold: float = CONFIDENCE_THRESHOLD,
-) -> list[dict[str, str]]:
+    source_type,
+    ocr_mean_confidence=None,
+    threshold=CONFIDENCE_THRESHOLD,
+):
     row = extraction.to_csv_row(filename)
-    items: list[dict[str, str]] = []
+    items = []
 
     for field_name in INVOICE_FIELDS:
         llm_conf = getattr(extraction.confidence, field_name)
@@ -55,7 +54,7 @@ def build_review_items(
             if ocr_mean_confidence is not None
             else llm_conf
         )
-        reasons: list[str] = []
+        reasons = []
         if effective_conf < threshold:
             reasons.append("low_confidence")
         if (
@@ -87,7 +86,7 @@ def build_review_items(
     return items
 
 
-def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
+def _write_csv(path: Path, fieldnames, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames)
@@ -96,21 +95,21 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) ->
 
 
 def run_batch(
-    documents_dir: Path = DOCUMENTS_DIR,
-    output_csv: Path = EXTRACTED_CSV_PATH,
-    output_json: Path = EXTRACTED_JSON_PATH,
-    review_csv: Path = REVIEW_QUEUE_PATH,
-    error_log: Path = BATCH_ERROR_LOG_PATH,
-) -> tuple[list[dict[str, str]], list[tuple[str, str]]]:
+    documents_dir=DOCUMENTS_DIR,
+    output_csv=EXTRACTED_CSV_PATH,
+    output_json=EXTRACTED_JSON_PATH,
+    review_csv=REVIEW_QUEUE_PATH,
+    error_log=BATCH_ERROR_LOG_PATH,
+):
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
     logger = _setup_error_logger(error_log)
     client = build_client()
     files = discover_documents(documents_dir)
 
-    extracted_rows: list[dict[str, str]] = []
-    json_records: list[dict[str, object]] = []
-    review_rows: list[dict[str, str]] = []
-    failed_files: list[tuple[str, str]] = []
+    extracted_rows = []
+    json_records = []
+    review_rows = []
+    failed_files = []
 
     for file_path in files:
         try:

@@ -1,10 +1,8 @@
 import base64
 from io import BytesIO
 import json
-from typing import Any, Optional
 
 from openai import OpenAI
-from PIL import Image
 from pydantic import ValidationError
 
 from src.config import GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, GROQ_VISION_MODEL
@@ -44,7 +42,7 @@ class ExtractionError(Exception):
     """Raised when extraction fails validation after retrying once."""
 
 
-def build_client() -> OpenAI:
+def build_client():
     if not GROQ_API_KEY:
         raise RuntimeError(
             "GROQ_API_KEY is not set. Add it to your .env file (see .env.example)."
@@ -52,7 +50,7 @@ def build_client() -> OpenAI:
     return OpenAI(api_key=GROQ_API_KEY, base_url=GROQ_BASE_URL, timeout=60.0)
 
 
-def _encode_image_data_url(image: Image.Image, max_side: int = 1600) -> str:
+def _encode_image_data_url(image, max_side=1600):
     rgb = image.convert("RGB")
     if max(rgb.size) > max_side:
         rgb = rgb.copy()
@@ -63,7 +61,7 @@ def _encode_image_data_url(image: Image.Image, max_side: int = 1600) -> str:
     return f"data:image/jpeg;base64,{encoded}"
 
 
-def _call_llm(client: OpenAI, model: str, messages: list[dict[str, Any]]) -> str:
+def _call_llm(client, model, messages):
     response = client.chat.completions.create(
         model=model,
         messages=messages,
@@ -76,13 +74,8 @@ def _call_llm(client: OpenAI, model: str, messages: list[dict[str, Any]]) -> str
     return content
 
 
-def _run_with_retry(
-    client: OpenAI,
-    model: str,
-    messages: list[dict[str, Any]],
-    filename: str,
-) -> InvoiceExtraction:
-    last_error: Optional[Exception] = None
+def _run_with_retry(client, model, messages, filename):
+    last_error = None
     # One initial attempt plus one corrective retry on invalid JSON or schema mismatch.
     for attempt in range(2):
         raw_output = _call_llm(client, model, messages)
@@ -107,12 +100,9 @@ def _run_with_retry(
     raise ExtractionError(f"Validation failed after retry for {filename}: {last_error}")
 
 
-def extract_invoice(
-    document: LoadedDocument,
-    client: Optional[OpenAI] = None,
-) -> InvoiceExtraction:
+def extract_invoice(document: LoadedDocument, client=None):
     active_client = client or build_client()
-    messages: list[dict[str, Any]] = [
+    messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
             "role": "user",
@@ -122,14 +112,10 @@ def extract_invoice(
     return _run_with_retry(active_client, GROQ_MODEL, messages, document.filename)
 
 
-def extract_invoice_vision(
-    image: Image.Image,
-    filename: str,
-    client: Optional[OpenAI] = None,
-) -> InvoiceExtraction:
+def extract_invoice_vision(image, filename, client=None):
     active_client = client or build_client()
     data_url = _encode_image_data_url(image)
-    messages: list[dict[str, Any]] = [
+    messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
             "role": "user",

@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, Optional
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 from pypdf import PdfReader
@@ -11,8 +10,6 @@ from pytesseract import Output, TesseractNotFoundError
 
 from src.config import MIN_DIGITAL_TEXT_CHARS, SUPPORTED_EXTENSIONS, TESSERACT_CMD
 
-SourceType = Literal["digital_pdf", "scanned_pdf", "image"]
-
 
 class DocumentLoadError(Exception):
     """Raised when a document cannot be read, parsed, or OCR'd."""
@@ -22,18 +19,18 @@ class DocumentLoadError(Exception):
 class LoadedDocument:
     path: Path
     filename: str
-    source_type: SourceType
+    source_type: str
     text: str
-    ocr_mean_confidence: Optional[float] = None
+    ocr_mean_confidence: float | None = None
 
 
-def discover_documents(documents_dir: Path) -> list[Path]:
+def discover_documents(documents_dir: Path):
     if not documents_dir.is_dir():
         raise FileNotFoundError(f"Documents directory not found: {documents_dir}")
     return sorted(p for p in documents_dir.iterdir() if p.is_file())
 
 
-def _ocr_image(image: Image.Image) -> tuple[str, Optional[float]]:
+def _ocr_image(image):
     if TESSERACT_CMD:
         pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
 
@@ -45,8 +42,8 @@ def _ocr_image(image: Image.Image) -> tuple[str, Optional[float]]:
             "Tesseract executable not found. Install Tesseract OCR or set TESSERACT_CMD in .env."
         ) from exc
 
-    lines: dict[tuple[int, int, int], list[str]] = {}
-    confidences: list[float] = []
+    lines = {}
+    confidences = []
     block_nums = data.get("block_num", [])
     par_nums = data.get("par_num", [])
     line_nums = data.get("line_num", [])
@@ -74,7 +71,7 @@ def _ocr_image(image: Image.Image) -> tuple[str, Optional[float]]:
     return text, mean_conf
 
 
-def _load_pdf(path: Path) -> LoadedDocument:
+def _load_pdf(path: Path):
     try:
         reader = PdfReader(str(path))
         if reader.is_encrypted:
@@ -98,8 +95,8 @@ def _load_pdf(path: Path) -> LoadedDocument:
     except Exception as exc:
         raise DocumentLoadError(f"Failed to render PDF for OCR: {exc}") from exc
 
-    page_texts: list[str] = []
-    page_confs: list[float] = []
+    page_texts = []
+    page_confs = []
     try:
         for page_index in range(len(pdf_doc)):
             page = pdf_doc[page_index]
@@ -127,8 +124,7 @@ def _load_pdf(path: Path) -> LoadedDocument:
     )
 
 
-def render_page_image(path: Path, page_index: int = 0, scale: float = 2.0) -> Image.Image:
-    """Render the first page of a PDF or open an image file as an RGB PIL Image."""
+def render_page_image(path: Path, page_index=0, scale=2.0):
     ext = path.suffix.lower()
     if ext == ".pdf":
         pdf_doc = pdfium.PdfDocument(str(path))
@@ -142,7 +138,7 @@ def render_page_image(path: Path, page_index: int = 0, scale: float = 2.0) -> Im
     raise DocumentLoadError(f"Unsupported file extension: {ext or '<none>'}")
 
 
-def _load_image(path: Path) -> LoadedDocument:
+def _load_image(path: Path):
     try:
         with Image.open(path) as img:
             img.load()
@@ -165,7 +161,7 @@ def _load_image(path: Path) -> LoadedDocument:
     )
 
 
-def load_document(path: Path) -> LoadedDocument:
+def load_document(path: Path):
     ext = path.suffix.lower()
     if ext not in SUPPORTED_EXTENSIONS:
         raise DocumentLoadError(f"Unsupported file extension: {ext or '<none>'}")

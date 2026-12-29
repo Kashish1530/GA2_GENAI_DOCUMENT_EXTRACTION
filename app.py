@@ -16,13 +16,13 @@ from src.loader import render_page_image
 from src.schema import INVOICE_FIELDS
 
 
-def _load_records(json_path: Path) -> list[dict]:
+def _load_records(json_path: Path):
     if not json_path.exists():
         return []
     return json.loads(json_path.read_text(encoding="utf-8"))
 
 
-def _load_review_map(review_path: Path) -> dict[tuple[str, str], dict[str, str]]:
+def _load_review_map(review_path: Path):
     if not review_path.exists():
         return {}
     with review_path.open("r", newline="", encoding="utf-8") as fh:
@@ -32,18 +32,18 @@ def _load_review_map(review_path: Path) -> dict[tuple[str, str], dict[str, str]]
         }
 
 
-def _load_csv_rows(csv_path: Path) -> list[dict[str, str]]:
+def _load_csv_rows(csv_path: Path):
     if not csv_path.exists():
         return []
     with csv_path.open("r", newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
 
-def _format_value(value: object) -> str:
+def _format_value(value):
     return MISSING_MARKER if value is None else str(value)
 
 
-def main() -> None:
+def main():
     st.set_page_config(page_title="Invoice Extraction Review", layout="wide")
     st.title("Invoice Extraction Review")
 

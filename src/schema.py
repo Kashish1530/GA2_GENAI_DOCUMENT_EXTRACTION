@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import re
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -40,7 +40,7 @@ CURRENCY_SYMBOLS = {
 }
 
 
-def parse_flexible_date(raw: object) -> Optional[date]:
+def parse_flexible_date(raw) -> date | None:
     if raw is None:
         return None
     if isinstance(raw, datetime):
@@ -60,7 +60,7 @@ def parse_flexible_date(raw: object) -> Optional[date]:
     raise ValueError(f"Unrecognized date format: {raw!r}")
    
 
-def parse_decimal_amount(raw: object) -> Optional[Decimal]:
+def parse_decimal_amount(raw) -> Decimal | None:
     if raw is None:
         return None
     if isinstance(raw, Decimal):
@@ -115,13 +115,13 @@ class FieldConfidence(BaseModel):
 
 class LineItem(BaseModel):
     description: str = Field(min_length=1)
-    quantity: Optional[Decimal] = None
-    unit_price: Optional[Decimal] = None
-    line_total: Optional[Decimal] = None
+    quantity: Decimal | None = None
+    unit_price: Decimal | None = None
+    line_total: Decimal | None = None
 
     @field_validator("description", mode="before")
     @classmethod
-    def clean_description(cls, value: object) -> str:
+    def clean_description(cls, value):
         text = str(value).strip() if value is not None else ""
         if not text:
             raise ValueError("line item description cannot be empty")
@@ -129,26 +129,26 @@ class LineItem(BaseModel):
 
     @field_validator("quantity", "unit_price", "line_total", mode="before")
     @classmethod
-    def validate_item_numbers(cls, value: object) -> Optional[Decimal]:
+    def validate_item_numbers(cls, value):
         return parse_decimal_amount(value)
 
 
 class InvoiceExtraction(BaseModel):
     document_type: Literal["invoice", "delivery_note"]
-    invoice_number: Optional[str] = None
+    invoice_number: str | None = None
     invoice_date: date
-    due_date: Optional[date] = None
+    due_date: date | None = None
     vendor_name: str = Field(min_length=1)
-    customer_name: Optional[str] = None
+    customer_name: str | None = None
     currency: str = Field(min_length=3, max_length=3)
-    tax_amount: Optional[Decimal] = None
+    tax_amount: Decimal | None = None
     total_amount: Decimal
     line_items: list[LineItem] = Field(default_factory=list)
     confidence: FieldConfidence
 
     @field_validator("document_type", mode="before")
     @classmethod
-    def normalize_doc_type(cls, value: object) -> str:
+    def normalize_doc_type(cls, value):
         text = str(value).strip().lower().replace(" ", "_").replace("-", "_")
         if text in {"invoice", "tax_invoice", "bill"}:
             return "invoice"
@@ -158,7 +158,7 @@ class InvoiceExtraction(BaseModel):
 
     @field_validator("invoice_number", "vendor_name", "customer_name", mode="before")
     @classmethod
-    def clean_optional_string(cls, value: object) -> Optional[str]:
+    def clean_optional_string(cls, value):
         if value is None:
             return None
         text = str(value).strip()
@@ -168,12 +168,12 @@ class InvoiceExtraction(BaseModel):
 
     @field_validator("invoice_date", "due_date", mode="before")
     @classmethod
-    def validate_dates(cls, value: object) -> Optional[date]:
+    def validate_dates(cls, value):
         return parse_flexible_date(value)
 
     @field_validator("currency", mode="before")
     @classmethod
-    def normalize_currency(cls, value: object) -> str:
+    def normalize_currency(cls, value):
         if value is None:
             raise ValueError("Currency is required")
         text = str(value).strip().upper()
@@ -187,11 +187,11 @@ class InvoiceExtraction(BaseModel):
 
     @field_validator("tax_amount", "total_amount", mode="before")
     @classmethod
-    def validate_amounts(cls, value: object) -> Optional[Decimal]:
+    def validate_amounts(cls, value):
         return parse_decimal_amount(value)
 
     @model_validator(mode="after")
-    def check_logical_consistency(self) -> "InvoiceExtraction":
+    def check_logical_consistency(self):
         if self.total_amount < Decimal("0.00"):
             raise ValueError("total_amount cannot be negative")
         if self.tax_amount is not None and self.tax_amount < Decimal("0.00"):
@@ -200,8 +200,8 @@ class InvoiceExtraction(BaseModel):
         # keep the literal value and route it to human review instead.
         return self
 
-    def to_csv_row(self, filename: str) -> dict[str, str]:
-        row: dict[str, str] = {"filename": filename}
+    def to_csv_row(self, filename: str):
+        row = {"filename": filename}
         for field_name in INVOICE_FIELDS:
             val = getattr(self, field_name)
             if val is None:
@@ -214,12 +214,7 @@ class InvoiceExtraction(BaseModel):
                 row[field_name] = str(val)
         return row
 
-    def to_json_record(
-        self,
-        filename: str,
-        source_type: str,
-        ocr_mean_confidence: Optional[float] = None,
-    ) -> dict[str, object]:
+    def to_json_record(self, filename: str, source_type: str, ocr_mean_confidence=None):
         data = self.model_dump(mode="json")
         return {
             "filename": filename,

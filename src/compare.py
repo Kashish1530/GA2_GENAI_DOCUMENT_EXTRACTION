@@ -15,7 +15,7 @@ from src.schema import INVOICE_FIELDS
 from src.score import evaluate_predictions
 
 
-def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
+def _write_csv(path: Path, fieldnames, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames)
@@ -24,12 +24,12 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) ->
 
 
 def run_comparison(
-    ground_truth_path: Path = GROUND_TRUTH_PATH,
-    text_ocr_csv: Path = EXTRACTED_CSV_PATH,
-    vision_csv: Path = VISION_EXTRACTED_CSV_PATH,
-    comparison_csv: Path = VISION_COMPARISON_CSV_PATH,
-    documents_dir: Path = DOCUMENTS_DIR,
-) -> int:
+    ground_truth_path=GROUND_TRUTH_PATH,
+    text_ocr_csv=EXTRACTED_CSV_PATH,
+    vision_csv=VISION_EXTRACTED_CSV_PATH,
+    comparison_csv=VISION_COMPARISON_CSV_PATH,
+    documents_dir=DOCUMENTS_DIR,
+):
     if not ground_truth_path.exists():
         print(f"Missing ground truth: {ground_truth_path}", file=sys.stderr)
         return 1
@@ -41,8 +41,8 @@ def run_comparison(
         filenames = [row["filename"].strip() for row in csv.DictReader(fh) if row.get("filename")]
 
     client = build_client()
-    vision_rows: list[dict[str, str]] = []
-    failed: list[tuple[str, str]] = []
+    vision_rows = []
+    failed = []
 
     for filename in filenames:
         try:
@@ -60,7 +60,7 @@ def run_comparison(
     text_scores = {s.field_name: s for s in evaluate_predictions(ground_truth_path, text_ocr_csv)}
     vision_scores = {s.field_name: s for s in evaluate_predictions(ground_truth_path, vision_csv)}
 
-    comparison_rows: list[dict[str, str]] = []
+    comparison_rows = []
     print(f"\n{'Field':<18} {'Text+OCR':>14} {'Vision':>14} {'Delta':>9}")
     print("-" * 59)
     for field_name in INVOICE_FIELDS:

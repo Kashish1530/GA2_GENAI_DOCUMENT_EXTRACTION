@@ -3,7 +3,6 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 import sys
-from typing import Optional
 
 from src.config import EXTRACTED_CSV_PATH, GROUND_TRUTH_PATH, MISSING_MARKER
 from src.schema import (
@@ -40,7 +39,7 @@ class FieldScore:
         return self.matched / self.total if self.total else 0.0
 
 
-def _normalize_missing(raw: Optional[str]) -> Optional[str]:
+def _normalize_missing(raw):
     if raw is None:
         return None
     text = str(raw).strip()
@@ -49,14 +48,14 @@ def _normalize_missing(raw: Optional[str]) -> Optional[str]:
     return text
 
 
-def _normalize_currency(raw: str) -> str:
+def _normalize_currency(raw):
     token = raw.upper()
     if token in CURRENCY_SYMBOLS:
         return CURRENCY_SYMBOLS[token]
     return "INR" if token in ("RS", "RS.") else token
 
 
-def fields_match(field_name: str, expected: Optional[str], actual: Optional[str]) -> bool:
+def fields_match(field_name, expected, actual):
     exp = _normalize_missing(expected)
     act = _normalize_missing(actual)
     if exp is None and act is None:
@@ -95,20 +94,17 @@ def fields_match(field_name: str, expected: Optional[str], actual: Optional[str]
     return " ".join(exp.lower().split()) == " ".join(act.lower().split())
 
 
-def _load_rows_by_filename(csv_path: Path) -> dict[str, dict[str, str]]:
+def _load_rows_by_filename(csv_path: Path):
     with csv_path.open("r", newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         return {row["filename"].strip(): row for row in reader if row.get("filename")}
 
 
-def evaluate_predictions(
-    ground_truth_path: Path,
-    predictions_path: Path,
-) -> list[FieldScore]:
+def evaluate_predictions(ground_truth_path: Path, predictions_path: Path):
     ground_truth = _load_rows_by_filename(ground_truth_path)
     predictions = _load_rows_by_filename(predictions_path)
 
-    scores: list[FieldScore] = []
+    scores = []
     for field_name in INVOICE_FIELDS:
         matched = 0
         total = len(ground_truth)
@@ -127,7 +123,7 @@ def evaluate_predictions(
     return scores
 
 
-def print_score_report(scores: list[FieldScore]) -> None:
+def print_score_report(scores):
     print(f"{'Field':<18} {'Matched':>9} {'Accuracy':>10}  Rule")
     print("-" * 64)
     for item in scores:
@@ -142,7 +138,7 @@ def print_score_report(scores: list[FieldScore]) -> None:
         print(f"  - {item.field_name}: {item.matched}/{item.total} ({item.accuracy * 100:.1f}%)")
 
 
-def main() -> int:
+def main():
     if not GROUND_TRUTH_PATH.exists():
         print(
             f"Ground truth file not found at {GROUND_TRUTH_PATH}. "
