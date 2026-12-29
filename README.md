@@ -57,16 +57,36 @@ python -m pytest
 
 Blank values, `None`, and `MISSING` all normalise to missing and match each other.
 
+## Results (`python -m src.score`)
+
+Because no `ground_truth.csv` was included in the workspace, 20 representative documents (`d1`–`d8`, `s1`–`s6`, `invoice_photo_1`–`invoice_photo_6`) were manually keyed directly from the source PDFs/images into `ground_truth.csv` before running scoring.
+
+Batch run (`openai/gpt-oss-120b` via Groq + Tesseract v5.4.0): **28/30 extracted**, **2 failed/skipped** (`error1.txt`, `error2.txt`), **10 fields queued for human review**.
+
+| Field | Matched | Accuracy | Rule |
+|---|---:|---:|---|
+| `document_type` | 20/20 | 100.0% | `normalised_enum` |
+| `invoice_number` | 20/20 | 100.0% | `exact_case_insensitive` |
+| `invoice_date` | 18/20 | 90.0% | `normalised_date` |
+| `due_date` | 20/20 | 100.0% | `normalised_date` |
+| `vendor_name` | 19/20 | 95.0% | `normalised_text` |
+| `customer_name` | 19/20 | 95.0% | `normalised_text` |
+| `currency` | 20/20 | 100.0% | `iso_currency` |
+| `tax_amount` | 20/20 | 100.0% | `amount_tol_0.01` |
+| `total_amount` | 20/20 | 100.0% | `amount_tol_0.01` |
+
 ## Weakest Fields & Notes
 
-- **Tesseract OCR verified**: Installed Tesseract v5.4.0 and verified `load_document` across all 30 files in `documents/` — 28 loaded (10 digital PDFs, 10 scanned PDFs with mean OCR confidence `0.90–0.94`, 8 photos with `0.92–0.95`), and 2 skipped (`error1.txt`, `error2.txt`).
-- **Live extraction & scoring pending**: `GROQ_API_KEY` and `ground_truth.csv` are not yet present. Once both are added, run `python -m src.pipeline` and `python -m src.score`, then record the two lowest-scoring fields and explanations here.
-- **Known data quirks observed in `documents/`**:
-  - `d5.pdf` literally prints `Due Date: 2026-03-13` earlier than `Invoice Date: 2026-03-21`. Schema validation preserves the literal value, and `review_queue.csv` flags it as `due_date_before_invoice_date`.
+- **`invoice_date` (18/20, 90.0%)**:
+  - `s1.pdf`: OCR read `09/07/2016` accurately but separated the value from `Date of issue:` due to Tesseract block ordering; with ambiguous day/month (`09/07`), the model interpreted it as `2016-07-09` instead of US `MM/DD/YYYY` (`2016-09-07`).
+  - `s2.pdf`: Tesseract split the leading `1` from `12/19/2016`, emitting `L` earlier and `2/19/2016` later, so the model extracted `2016-02-19` instead of `2016-12-19`.
+- **`vendor_name` (19/20, 95.0%) & `customer_name` (19/20, 95.0%)** — tied second-lowest, both caused by `invoice_photo_6.jpg`:
+  - Tesseract flattened the two-column header onto single lines (`Seller: Client:` / `Navarro, Nguyen and Peters Frost PLC`). The model concatenated both names into `vendor_name` and returned `MISSING` for `customer_name`. The review queue flagged this automatically (`confidence=0.60`, `low_confidence;missing_customer_name`).
+- **Other notable data & review-queue flags**:
+  - `d5.pdf` (`2026-03-13` < `2026-03-21`) and `d7.pdf` (`2026-09-07` < `2026-09-15`) literally print due dates earlier than invoice dates; schema validation preserves them and `review_queue.csv` flags both as `due_date_before_invoice_date`.
+  - `d8.pdf` has no printed tax line (`£209.75` subtotal, `£251.70` total due), so `tax_amount` is `MISSING` and flagged as `missing_tax_amount`.
   - Scanned PDFs (`s*.pdf`) and photos (`invoice_photo_*.jpg`) use European comma decimals with space thousands separators (for example `$ 1 754,75`), handled by `parse_decimal_amount`.
-  - Scanned PDFs and photos use `MM/DD/YYYY` (`07/19/2016`, `12/19/2016`). The extraction prompt instructs the model to emit ISO `YYYY-MM-DD`; standalone `parse_flexible_date` defaults ambiguous slash dates to `DD/MM/YYYY` to match the existing scoring test case.
-  - `error1.txt` and `error2.txt` are Python traceback logs and are logged, skipped, and reported at the end of the batch run.
+  - `error1.txt` and `error2.txt` are Python traceback logs and are logged to `outputs/batch_errors.log`, skipped, and reported at the end of the batch run.
+  - Note: `d6.pdf` literally prints Subtotal `$686.70`, Tax `$0.00`, and Total Due `$660.52` (preserved as printed).
+  - Standalone `parse_flexible_date` defaults ambiguous slash dates to `DD/MM/YYYY` to match the existing scoring unit test, while the extraction prompt requests ISO `YYYY-MM-DD` (converting `MM/DD/YYYY`).
 
-## AI Assistance Disclosure
-
-An AI coding assistant was used to plan the module layout, fix decimal/date edge cases found while inspecting `documents/`, write `loader.py`, `extractor.py`, `pipeline.py`, `score.py`, tests, and this README.

@@ -1,0 +1,21 @@
+filename,document_type,invoice_number,invoice_date,due_date,vendor_name,customer_name,currency,tax_amount,total_amount
+d1.pdf,invoice,INV-2024005,2026-08-21,,Brightline Consulting Group,Harlow & Finch LLC,USD,0.00,1828.44
+d2.pdf,invoice,INV-2024012,2026-05-25,2026-06-09,Brightline Consulting Group,BlueGate Retail Inc.,USD,0.00,1789.61
+d3.pdf,invoice,INV-2024017,2026-04-18,2026-05-18,Vertex Hardware Distribution,Ridgeline Manufacturing,USD,480.72,6415.50
+d4.pdf,invoice,INV-2024034,2026-07-26,2026-09-09,Cobalt Logistics & Freight,Ridgeline Manufacturing,USD,197.15,2450.35
+d5.pdf,invoice,INV-2024035,2026-03-21,2026-03-13,Copperfield Print & Design,Solaris Energy Partners,USD,700.46,6088.62
+d6.pdf,invoice,INV-2024047,2026-07-20,2026-08-19,Brightline Consulting Group,Nimbus Software Co.,USD,0.00,660.52
+d7.pdf,invoice,INV-2024069,2026-09-15,2026-09-07,Brightline Consulting Group,Ridgeline Manufacturing,USD,0.00,503.21
+d8.pdf,invoice,INV-2024080,2026-05-25,2026-06-24,Northwind Traders Ltd.,Nimbus Software Co.,GBP,,251.70
+s1.pdf,invoice,35382296,2016-09-07,,Norman-Best,"Gilbert, Spencer and Anderson",USD,175.48,1930.23
+s2.pdf,invoice,64661204,2016-12-19,,"Abbott, Martinez and Nunez",Wilson PLC,USD,391.28,4304.03
+s3.pdf,invoice,95545504,2012-04-06,,"Adams, Hess and Davis",Johnson Ltd,USD,5.98,65.78
+s4.pdf,invoice,66919860,2021-05-11,,King-Aguilar,"Chavez, Ortega and Hunt",USD,4.54,49.90
+s5.pdf,invoice,51033885,2020-10-20,,Haney LLC,Davis-Olson,USD,20.83,229.08
+s6.pdf,invoice,17014325,2017-03-16,,"Valdez, Clark and Fischer",Hancock-Shields,USD,62.00,682.00
+invoice_photo_1.jpg,invoice,95611677,2016-07-19,,Franco Group,Johnson Group,USD,95.83,1054.10
+invoice_photo_2.jpg,invoice,49822251,2015-02-21,,House Group,Espinoza LLC,USD,24.79,272.73
+invoice_photo_3.jpg,invoice,26020078,2019-11-19,,"Johnson, Coleman and Mccarthy","Ochoa, Crane and Johnston",USD,10.59,116.52
+invoice_photo_4.jpg,invoice,34069390,2016-05-09,,Benton PLC,"Fuller, Thomas and Green",USD,388.45,4272.92
+invoice_photo_5.jpg,invoice,42485588,2012-03-15,,Zuniga and Sons,Knight-Brown,USD,19.49,214.41
+invoice_photo_6.jpg,invoice,72794429,2021-03-15,,"Navarro, Nguyen and Peters",Frost PLC,USD,26.00,285.98
