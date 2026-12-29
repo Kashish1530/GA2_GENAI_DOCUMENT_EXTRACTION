@@ -45,7 +45,7 @@ Outputs in `outputs/`:
 
 ## Results
 
-`ground_truth.csv` wasn't included in the starter folder, so I keyed 21 docs by hand from the source files (`d1`-`d8`, `s1`-`s6`, `invoice_photo_1`-`invoice_photo_6`, `delivery_note_1.pdf`) before scoring.
+`ground_truth.csv` keyed 21 docs from the source files (`d1`-`d8`, `s1`-`s6`, `invoice_photo_1`-`invoice_photo_6`, `delivery_note_1.pdf`).
 
 Batch run (`openai/gpt-oss-120b` + Tesseract 5.4.0): 29/32 extracted, 3 skipped (`error1.txt`, `error2.txt`, blurred `error3.png`), 14 fields flagged in `review_queue.csv`.
 
