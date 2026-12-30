@@ -1,0 +1,1206 @@
+[
+  {
+    "filename": "d1.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024005",
+    "invoice_date": "2026-08-21",
+    "due_date": null,
+    "vendor_name": "Brightline Consulting Group",
+    "customer_name": "Harlow & Finch LLC",
+    "currency": "USD",
+    "tax_amount": "0.00",
+    "total_amount": "1828.44",
+    "line_items": [
+      {
+        "description": "IT support retainer",
+        "quantity": "1.00",
+        "unit_price": "736.00",
+        "line_total": "736.00"
+      },
+      {
+        "description": "Marketing campaign management",
+        "quantity": "1.00",
+        "unit_price": "1092.44",
+        "line_total": "1092.44"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.5,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d10.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024131",
+    "invoice_date": "2026-09-05",
+    "due_date": "2026-09-20",
+    "vendor_name": "Pixel Forge Studio",
+    "customer_name": "Fairmont Hospitality Group",
+    "currency": "EUR",
+    "tax_amount": "580.99",
+    "total_amount": "3497.27",
+    "line_items": [
+      {
+        "description": "Network switch, 24-port",
+        "quantity": "8.00",
+        "unit_price": "253.14",
+        "line_total": "2025.12"
+      },
+      {
+        "description": "IT support retainer",
+        "quantity": "1.00",
+        "unit_price": "879.84",
+        "line_total": "879.84"
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 0.98,
+      "invoice_date": 1.0,
+      "due_date": 0.9,
+      "vendor_name": 0.99,
+      "customer_name": 0.98,
+      "currency": 1.0,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d2.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024012",
+    "invoice_date": "2026-05-25",
+    "due_date": "2026-06-09",
+    "vendor_name": "Brightline Consulting Group",
+    "customer_name": "BlueGate Retail Inc.",
+    "currency": "USD",
+    "tax_amount": "0.00",
+    "total_amount": "1789.61",
+    "line_items": [
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": "5.00",
+        "unit_price": "24.50",
+        "line_total": "122.50"
+      },
+      {
+        "description": "Widget assembly, model A-12",
+        "quantity": "1.00",
+        "unit_price": "4.46",
+        "line_total": "4.46"
+      },
+      {
+        "description": "Print run - business cards (500ct)",
+        "quantity": "2.00",
+        "unit_price": "39.90",
+        "line_total": "79.80"
+      },
+      {
+        "description": "Replacement HVAC filter",
+        "quantity": "9.00",
+        "unit_price": "15.71",
+        "line_total": "141.39"
+      },
+      {
+        "description": "Custom bracket, stainless steel",
+        "quantity": "11.00",
+        "unit_price": "11.11",
+        "line_total": "122.21"
+      },
+      {
+        "description": "Network switch, 24-port",
+        "quantity": "5.00",
+        "unit_price": "263.85",
+        "line_total": "1319.25"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.95,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d3.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024017",
+    "invoice_date": "2026-04-18",
+    "due_date": "2026-05-18",
+    "vendor_name": "Vertex Hardware Distribution",
+    "customer_name": "Ridgeline Manufacturing",
+    "currency": "USD",
+    "tax_amount": "480.72",
+    "total_amount": "6415.50",
+    "line_items": [
+      {
+        "description": "Network switch, 24-port",
+        "quantity": "11.00",
+        "unit_price": "255.90",
+        "line_total": "2814.90"
+      },
+      {
+        "description": "IT support retainer",
+        "quantity": "1.00",
+        "unit_price": "832.46",
+        "line_total": "832.46"
+      },
+      {
+        "description": "Office chair, ergonomic",
+        "quantity": "10.00",
+        "unit_price": "198.19",
+        "line_total": "1981.90"
+      },
+      {
+        "description": "Safety goggles, bulk pack",
+        "quantity": "6.00",
+        "unit_price": "3.31",
+        "line_total": "19.86"
+      },
+      {
+        "description": "Widget assembly, model B-7",
+        "quantity": "9.00",
+        "unit_price": "7.49",
+        "line_total": "67.41"
+      },
+      {
+        "description": "Warehouse pallet storage",
+        "quantity": "9.00",
+        "unit_price": "24.25",
+        "line_total": "218.25"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.99,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d4.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024034",
+    "invoice_date": "2026-07-26",
+    "due_date": "2026-09-09",
+    "vendor_name": "Cobalt Logistics & Freight",
+    "customer_name": "Ridgeline Manufacturing",
+    "currency": "USD",
+    "tax_amount": "197.15",
+    "total_amount": "2450.35",
+    "line_items": [
+      {
+        "description": "Widget assembly, model A-12",
+        "quantity": "3.00",
+        "unit_price": "4.44",
+        "line_total": "13.32"
+      },
+      {
+        "description": "On-site training session",
+        "quantity": "1.00",
+        "unit_price": "997.48",
+        "line_total": "997.48"
+      },
+      {
+        "description": "Marketing campaign management",
+        "quantity": "1.00",
+        "unit_price": "1123.59",
+        "line_total": "1123.59"
+      },
+      {
+        "description": "Safety goggles, bulk pack",
+        "quantity": "9.00",
+        "unit_price": "3.38",
+        "line_total": "30.42"
+      },
+      {
+        "description": "Freight & handling",
+        "quantity": "1.00",
+        "unit_price": "88.39",
+        "line_total": "88.39"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.99,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d5.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024035",
+    "invoice_date": "2026-03-21",
+    "due_date": "2026-03-13",
+    "vendor_name": "Copperfield Print & Design",
+    "customer_name": "Solaris Energy Partners",
+    "currency": "USD",
+    "tax_amount": "700.46",
+    "total_amount": "6088.62",
+    "line_items": [
+      {
+        "description": "Standing desk, adjustable",
+        "quantity": "9.00",
+        "unit_price": "339.77",
+        "line_total": "3057.93"
+      },
+      {
+        "description": "Cloud hosting - monthly",
+        "quantity": "1.00",
+        "unit_price": "458.18",
+        "line_total": "458.18"
+      },
+      {
+        "description": "Print run - business cards (500ct)",
+        "quantity": "2.00",
+        "unit_price": "37.03",
+        "line_total": "74.06"
+      },
+      {
+        "description": "Graphic design - logo package",
+        "quantity": "1.00",
+        "unit_price": "669.13",
+        "line_total": "669.13"
+      },
+      {
+        "description": "Custom bracket, stainless steel",
+        "quantity": "4.00",
+        "unit_price": "11.74",
+        "line_total": "46.96"
+      },
+      {
+        "description": "Marketing campaign management",
+        "quantity": "1.00",
+        "unit_price": "1081.90",
+        "line_total": "1081.90"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.7,
+      "vendor_name": 0.99,
+      "customer_name": 0.95,
+      "currency": 0.99,
+      "tax_amount": 0.98,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d6.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024047",
+    "invoice_date": "2026-07-20",
+    "due_date": "2026-08-19",
+    "vendor_name": "Brightline Consulting Group",
+    "customer_name": "Nimbus Software Co.",
+    "currency": "USD",
+    "tax_amount": "0.00",
+    "total_amount": "660.52",
+    "line_items": [
+      {
+        "description": "Consulting services - project manager",
+        "quantity": "6.00",
+        "unit_price": "114.45",
+        "line_total": "686.70"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.99,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "d7.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024069",
+    "invoice_date": "2026-09-15",
+    "due_date": "2026-09-07",
+    "vendor_name": "Brightline Consulting Group",
+    "customer_name": "Ridgeline Manufacturing",
+    "currency": "USD",
+    "tax_amount": "0.00",
+    "total_amount": "503.21",
+    "line_items": [
+      {
+        "description": "Custom bracket, stainless steel",
+        "quantity": "8.00",
+        "unit_price": "12.29",
+        "line_total": "98.32"
+      },
+      {
+        "description": "Printer toner cartridge, black",
+        "quantity": "9.00",
+        "unit_price": "39.17",
+        "line_total": "352.53"
+      },
+      {
+        "description": "Widget assembly, model A-12",
+        "quantity": "11.00",
+        "unit_price": "4.76",
+        "line_total": "52.36"
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.98,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d8.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024080",
+    "invoice_date": "2026-05-25",
+    "due_date": "2026-06-24",
+    "vendor_name": "Northwind Traders Ltd.",
+    "customer_name": "Nimbus Software Co.",
+    "currency": "GBP",
+    "tax_amount": null,
+    "total_amount": "251.70",
+    "line_items": [
+      {
+        "description": "Print run - business cards (500ct)",
+        "quantity": "5.00",
+        "unit_price": "41.95",
+        "line_total": "209.75"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.99,
+      "due_date": 0.98,
+      "vendor_name": 0.99,
+      "customer_name": 0.98,
+      "currency": 0.99,
+      "tax_amount": 0.6,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "d9.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "invoice",
+    "invoice_number": "INV-2024112",
+    "invoice_date": "2026-04-04",
+    "due_date": "2026-05-19",
+    "vendor_name": "Brightline Consulting Group",
+    "customer_name": "Nimbus Software Co.",
+    "currency": "USD",
+    "tax_amount": "0.00",
+    "total_amount": "6031.98",
+    "line_items": [
+      {
+        "description": "Safety goggles, bulk pack",
+        "quantity": "3.00",
+        "unit_price": "3.43",
+        "line_total": "10.29"
+      },
+      {
+        "description": "Widget assembly, model B-7",
+        "quantity": "2.00",
+        "unit_price": "7.38",
+        "line_total": "14.76"
+      },
+      {
+        "description": "Widget assembly, model A-12",
+        "quantity": "6.00",
+        "unit_price": "4.09",
+        "line_total": "24.54"
+      },
+      {
+        "description": "Standing desk, adjustable",
+        "quantity": "8.00",
+        "unit_price": "368.36",
+        "line_total": "2946.88"
+      },
+      {
+        "description": "Network switch, 24-port",
+        "quantity": "12.00",
+        "unit_price": "256.14",
+        "line_total": "3073.68"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 0.95,
+      "vendor_name": 0.99,
+      "customer_name": 0.99,
+      "currency": 0.99,
+      "tax_amount": 0.99,
+      "total_amount": 0.99
+    }
+  },
+  {
+    "filename": "delivery_note_1.pdf",
+    "source_type": "digital_pdf",
+    "ocr_mean_confidence": null,
+    "document_type": "delivery_note",
+    "invoice_number": "INV-2026-3418",
+    "invoice_date": "2026-12-29",
+    "due_date": null,
+    "vendor_name": "DECCAN PRECISION COMPONENTS LTD.",
+    "customer_name": "Orange City Auto Ancillaries Pvt. Ltd.",
+    "currency": "INR",
+    "tax_amount": "17739.00",
+    "total_amount": "116289.00",
+    "line_items": [
+      {
+        "description": "Hardened Alloy Steel Drive Shaft 40mm x 320mm",
+        "quantity": "30.00",
+        "unit_price": "1400.00",
+        "line_total": "42000.00"
+      },
+      {
+        "description": "PTFE High-Temp Flange Gasket DN80 (PN16)",
+        "quantity": "100.00",
+        "unit_price": "115.00",
+        "line_total": "11500.00"
+      },
+      {
+        "description": "High-Tensile Hex Bolt M12x60 Grade 10.9 (Box of 50)",
+        "quantity": "25.00",
+        "unit_price": "650.00",
+        "line_total": "16250.00"
+      },
+      {
+        "description": "Inductive Proximity Sensor M18 PNP NO (24V DC)",
+        "quantity": "18.00",
+        "unit_price": "1300.00",
+        "line_total": "23400.00"
+      },
+      {
+        "description": "Heavy-Duty Twin Pipe Clamp Polypropylene 25mm",
+        "quantity": "60.00",
+        "unit_price": "90.00",
+        "line_total": "5400.00"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.99,
+      "due_date": 1.0,
+      "vendor_name": 0.99,
+      "customer_name": 0.98,
+      "currency": 0.99,
+      "tax_amount": 0.97,
+      "total_amount": 0.97
+    }
+  },
+  {
+    "filename": "invoice_photo_1.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9321,
+    "document_type": "invoice",
+    "invoice_number": "95611677",
+    "invoice_date": "2016-07-19",
+    "due_date": null,
+    "vendor_name": "Franco Group",
+    "customer_name": "Johnson Group",
+    "currency": "USD",
+    "tax_amount": "95.83",
+    "total_amount": "1054.10",
+    "line_items": [
+      {
+        "description": "Round Indian Braided Jute Carpet | Hand Woven Brown Round Shape Living Room Rug",
+        "quantity": "5.00",
+        "unit_price": "49.99",
+        "line_total": "274.95"
+      },
+      {
+        "description": "Cartoon Rabbit Printed Round Carpet Area Rug Children Play Tent Floor Mat Rug",
+        "quantity": "4.00",
+        "unit_price": "177.08",
+        "line_total": "779.15"
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "due_date": 1.0,
+      "vendor_name": 0.9,
+      "customer_name": 0.8,
+      "currency": 1.0,
+      "tax_amount": 1.0,
+      "total_amount": 1.0
+    }
+  },
+  {
+    "filename": "invoice_photo_2.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9362,
+    "document_type": "invoice",
+    "invoice_number": "49822251",
+    "invoice_date": "2015-02-21",
+    "due_date": null,
+    "vendor_name": "House Group",
+    "customer_name": "Espinoza LLC",
+    "currency": "USD",
+    "tax_amount": "24.79",
+    "total_amount": "272.73",
+    "line_items": [
+      {
+        "description": "L Boden Wren Ponte Midi Dress w/Color Block Hem NWT Size 10P Black Pink 10 Petite",
+        "quantity": "4.00",
+        "unit_price": "58.99",
+        "line_total": "235.96"
+      },
+      {
+        "description": "KAREN SCOTT 3X DRESS",
+        "quantity": "2.00",
+        "unit_price": "5.99",
+        "line_total": "11.98"
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 1.0,
+      "invoice_date": 0.9,
+      "due_date": 1.0,
+      "vendor_name": 1.0,
+      "customer_name": 1.0,
+      "currency": 1.0,
+      "tax_amount": 1.0,
+      "total_amount": 1.0
+    }
+  },
+  {
+    "filename": "invoice_photo_3.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9391,
+    "document_type": "invoice",
+    "invoice_number": "26020078",
+    "invoice_date": "2019-11-19",
+    "due_date": null,
+    "vendor_name": "Johnson, Coleman and Mccarthy",
+    "customer_name": "Ochoa, Crane and Johnston",
+    "currency": "USD",
+    "tax_amount": "10.59",
+    "total_amount": "116.52",
+    "line_items": [
+      {
+        "description": "The Children\u2019s Place Brown Dress Boy Lace Up Shoes Size 12",
+        "quantity": "1.00",
+        "unit_price": "8.00",
+        "line_total": "8.00"
+      },
+      {
+        "description": "All Mattel Disney Pixar Model Cars McQueen 1:55 Diecast Lot Choose Loose Kid Toy",
+        "quantity": "5.00",
+        "unit_price": "12.99",
+        "line_total": "64.95"
+      },
+      {
+        "description": "Sh KushyShoo Children Kid Rain Boot Shoes Rubber, Monkey, Size Youth 1",
+        "quantity": "1.00",
+        "unit_price": "22.99",
+        "line_total": "22.99"
+      },
+      {
+        "description": "Western Chief Kids' Boys Classic Rain Boots w/ Pull Handles Navy Blue Size 12",
+        "quantity": "1.00",
+        "unit_price": "9.99",
+        "line_total": "9.99"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.97,
+      "invoice_number": 0.96,
+      "invoice_date": 0.85,
+      "due_date": 0.9,
+      "vendor_name": 0.96,
+      "customer_name": 0.95,
+      "currency": 0.98,
+      "tax_amount": 0.95,
+      "total_amount": 0.96
+    }
+  },
+  {
+    "filename": "invoice_photo_4.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.924,
+    "document_type": "invoice",
+    "invoice_number": "34069390",
+    "invoice_date": "2016-05-09",
+    "due_date": null,
+    "vendor_name": "Benton PLC",
+    "customer_name": "Fuller, Thomas and Green",
+    "currency": "USD",
+    "tax_amount": "388.45",
+    "total_amount": "4272.92",
+    "line_items": [],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 0.99,
+      "invoice_date": 0.98,
+      "due_date": 0.0,
+      "vendor_name": 0.99,
+      "customer_name": 0.98,
+      "currency": 0.99,
+      "tax_amount": 0.95,
+      "total_amount": 0.97
+    }
+  },
+  {
+    "filename": "invoice_photo_5.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9419,
+    "document_type": "invoice",
+    "invoice_number": "42485588",
+    "invoice_date": "2012-03-15",
+    "due_date": null,
+    "vendor_name": "Zuniga and Sons",
+    "customer_name": "Knight-Brown",
+    "currency": "USD",
+    "tax_amount": "19.49",
+    "total_amount": "214.41",
+    "line_items": [
+      {
+        "description": "3 Gal 12L Moonshine Still Stainless Steel Water Wine Alcohol Distiller Equipment",
+        "quantity": "1.00",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "description": "Custom wine glass",
+        "quantity": "5.00",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 0.9,
+      "invoice_date": 0.9,
+      "due_date": 1.0,
+      "vendor_name": 0.95,
+      "customer_name": 0.9,
+      "currency": 0.95,
+      "tax_amount": 0.8,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "invoice_photo_6.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.949,
+    "document_type": "invoice",
+    "invoice_number": "72794429",
+    "invoice_date": "2021-03-15",
+    "due_date": null,
+    "vendor_name": "Navarro, Nguyen and Peters Frost PLC",
+    "customer_name": null,
+    "currency": "USD",
+    "tax_amount": "26.00",
+    "total_amount": "285.98",
+    "line_items": [
+      {
+        "description": "Dell Optiplex All in One Windows 10 Desktop Computer 780 3.0GHz 4GB 250GB 19 LCD",
+        "quantity": "2.00",
+        "unit_price": "129.99",
+        "line_total": "259.98"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.98,
+      "invoice_number": 0.97,
+      "invoice_date": 0.97,
+      "due_date": 0.5,
+      "vendor_name": 0.96,
+      "customer_name": 0.4,
+      "currency": 0.96,
+      "tax_amount": 0.95,
+      "total_amount": 0.96
+    }
+  },
+  {
+    "filename": "invoice_photo_7.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9437,
+    "document_type": "invoice",
+    "invoice_number": "62416513",
+    "invoice_date": "2013-05-05",
+    "due_date": null,
+    "vendor_name": "Eaton LLC Miller-Campbell",
+    "customer_name": "704 Erika Route Dodsonbury, CA",
+    "currency": "USD",
+    "tax_amount": "37.80",
+    "total_amount": "415.75",
+    "line_items": [],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.99,
+      "due_date": 1.0,
+      "vendor_name": 0.95,
+      "customer_name": 0.6,
+      "currency": 0.98,
+      "tax_amount": 0.95,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "invoice_photo_8.jpg",
+    "source_type": "image",
+    "ocr_mean_confidence": 0.9316,
+    "document_type": "invoice",
+    "invoice_number": "53695084",
+    "invoice_date": "2015-10-25",
+    "due_date": null,
+    "vendor_name": "Diaz, Warren and Carter",
+    "customer_name": "Black, Smith and Bass",
+    "currency": "USD",
+    "tax_amount": "182.96",
+    "total_amount": "2012.51",
+    "line_items": [
+      {
+        "description": "Dell Optiplex Desktop Computer with Dual 19\" LCD Monitors Windows 10 Pro",
+        "quantity": "5.00",
+        "unit_price": "149.95",
+        "line_total": "749.75"
+      },
+      {
+        "description": "HP Windows 10 Pro Desktop Computer Intel QUAD CORE i5 Wifi, Keyboard & Mouse",
+        "quantity": "4.00",
+        "unit_price": "169.95",
+        "line_total": "679.80"
+      },
+      {
+        "description": "STUDENT/WORK COMPUTER WORKSTATION WINDOWS 10 PRO",
+        "quantity": "4.00",
+        "unit_price": "100.00",
+        "line_total": "400.00"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.97,
+      "due_date": 0.5,
+      "vendor_name": 0.98,
+      "customer_name": 0.96,
+      "currency": 0.99,
+      "tax_amount": 0.95,
+      "total_amount": 0.97
+    }
+  },
+  {
+    "filename": "s1.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9012,
+    "document_type": "invoice",
+    "invoice_number": "35382296",
+    "invoice_date": "2016-09-07",
+    "due_date": null,
+    "vendor_name": "Norman-Best",
+    "customer_name": "Gilbert, Spencer and Anderson",
+    "currency": "USD",
+    "tax_amount": "175.48",
+    "total_amount": "1930.23",
+    "line_items": [
+      {
+        "description": "Nintendo Gameboy Pocket Console Clear Purple with Box MGB-001 Japan Tested",
+        "quantity": "3.00",
+        "unit_price": "85.00",
+        "line_total": "280.50"
+      },
+      {
+        "description": "HUGE Sony PlayStation 3 Console Lot w/ 30 Games! System Bundle PS3",
+        "quantity": "5.00",
+        "unit_price": "299.95",
+        "line_total": "1649.72"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.95,
+      "invoice_date": 0.6,
+      "due_date": 1.0,
+      "vendor_name": 0.98,
+      "customer_name": 0.95,
+      "currency": 0.99,
+      "tax_amount": 0.97,
+      "total_amount": 0.97
+    }
+  },
+  {
+    "filename": "s10.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9386,
+    "document_type": "invoice",
+    "invoice_number": "41287213",
+    "invoice_date": "2019-12-05",
+    "due_date": null,
+    "vendor_name": "Elliott, Jordan and Watson",
+    "customer_name": "Sanders Group USNV Patterson FPO AP 78581",
+    "currency": "USD",
+    "tax_amount": "45.53",
+    "total_amount": "500.87",
+    "line_items": [],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 0.95,
+      "invoice_date": 0.6,
+      "due_date": 0.8,
+      "vendor_name": 0.98,
+      "customer_name": 0.9,
+      "currency": 0.99,
+      "tax_amount": 0.95,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "s2.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.931,
+    "document_type": "invoice",
+    "invoice_number": "64661204",
+    "invoice_date": "2016-02-19",
+    "due_date": null,
+    "vendor_name": "Abbott, Martinez and Nunez",
+    "customer_name": "Wilson PLC",
+    "currency": "USD",
+    "tax_amount": "391.28",
+    "total_amount": "4304.03",
+    "line_items": [
+      {
+        "description": "Ryzen Gaming Computer",
+        "quantity": "3.00",
+        "unit_price": null,
+        "line_total": "752.00"
+      },
+      {
+        "description": "Dell OptiPlex 7060 SFF Computer, 8th Gen Core i5, 8GB DDR4, New 240GB SSD, DVD",
+        "quantity": "4.00",
+        "unit_price": null,
+        "line_total": "202.50"
+      },
+      {
+        "description": "Custom Build HP Desktop Computer 16GB | 2TB | SSD | Windows 10 Windows 7 PC WiFi",
+        "quantity": "2.00",
+        "unit_price": null,
+        "line_total": "329.00"
+      },
+      {
+        "description": "HP T520 Thin Client Computer AMD GX-212JC 1.2GHz 4GB RAM",
+        "quantity": "5.00",
+        "unit_price": null,
+        "line_total": "37.75"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.99,
+      "invoice_date": 0.9,
+      "due_date": 1.0,
+      "vendor_name": 0.98,
+      "customer_name": 0.98,
+      "currency": 0.99,
+      "tax_amount": 0.97,
+      "total_amount": 0.97
+    }
+  },
+  {
+    "filename": "s3.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.933,
+    "document_type": "invoice",
+    "invoice_number": "95545504",
+    "invoice_date": "2012-04-06",
+    "due_date": null,
+    "vendor_name": "Adams, Hess and Davis",
+    "customer_name": "Johnson Ltd",
+    "currency": "USD",
+    "tax_amount": "5.98",
+    "total_amount": "65.78",
+    "line_items": [
+      {
+        "description": "Xhilaration Womens L Burgandy Boho Embroidered Festival Mini Dress NEW",
+        "quantity": "4.00",
+        "unit_price": "14.95",
+        "line_total": "59.80"
+      }
+    ],
+    "confidence": {
+      "document_type": 1.0,
+      "invoice_number": 1.0,
+      "invoice_date": 0.6,
+      "due_date": 1.0,
+      "vendor_name": 1.0,
+      "customer_name": 1.0,
+      "currency": 1.0,
+      "tax_amount": 1.0,
+      "total_amount": 1.0
+    }
+  },
+  {
+    "filename": "s4.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9206,
+    "document_type": "invoice",
+    "invoice_number": "66919860",
+    "invoice_date": "2021-05-11",
+    "due_date": null,
+    "vendor_name": "King-Aguilar",
+    "customer_name": "Chavez, Ortega and Hunt",
+    "currency": "USD",
+    "tax_amount": "4.54",
+    "total_amount": "49.90",
+    "line_items": [
+      {
+        "description": "The Wire in the Blood (Tony Hill and Carol Jordan, Book 2) by McDermid",
+        "quantity": "3.00",
+        "unit_price": "15.12",
+        "line_total": "45.36"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.97,
+      "invoice_number": 0.98,
+      "invoice_date": 0.85,
+      "due_date": 0.9,
+      "vendor_name": 0.96,
+      "customer_name": 0.94,
+      "currency": 0.99,
+      "tax_amount": 0.95,
+      "total_amount": 0.96
+    }
+  },
+  {
+    "filename": "s5.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9372,
+    "document_type": "invoice",
+    "invoice_number": "51033885",
+    "invoice_date": "2020-10-20",
+    "due_date": null,
+    "vendor_name": "Haney LLC",
+    "customer_name": "Davis-Olson",
+    "currency": "USD",
+    "tax_amount": "20.83",
+    "total_amount": "229.08",
+    "line_items": [
+      {
+        "description": "Nike Shoes Size 7",
+        "quantity": "5.00",
+        "unit_price": "8.65",
+        "line_total": "43.25"
+      },
+      {
+        "description": "DC Kids Pixie 3 Sneaker (Toddler/Little Kid/Big Kid) Color WHITE/BATTLESHIP",
+        "quantity": "3.00",
+        "unit_price": "55.00",
+        "line_total": "165.00"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.85,
+      "due_date": 0.9,
+      "vendor_name": 0.99,
+      "customer_name": 0.95,
+      "currency": 0.99,
+      "tax_amount": 0.9,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "s6.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9339,
+    "document_type": "invoice",
+    "invoice_number": "17014325",
+    "invoice_date": "2017-03-16",
+    "due_date": null,
+    "vendor_name": "Valdez, Clark and Fischer",
+    "customer_name": "Hancock-Shields",
+    "currency": "USD",
+    "tax_amount": "62.00",
+    "total_amount": "682.00",
+    "line_items": [
+      {
+        "description": "Nintendo Switch Lite Console - Gray - with Animal Crossing New Horizons Game",
+        "quantity": "2.00",
+        "unit_price": "310.00",
+        "line_total": "620.00"
+      }
+    ],
+    "confidence": {
+      "document_type": 0.95,
+      "invoice_number": 0.97,
+      "invoice_date": 0.9,
+      "due_date": 1.0,
+      "vendor_name": 0.96,
+      "customer_name": 0.96,
+      "currency": 0.95,
+      "tax_amount": 0.94,
+      "total_amount": 0.95
+    }
+  },
+  {
+    "filename": "s7.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9398,
+    "document_type": "invoice",
+    "invoice_number": "81040846",
+    "invoice_date": "2021-02-07",
+    "due_date": null,
+    "vendor_name": "Gibson-Gonzalez",
+    "customer_name": "Osborne, Mcdonald and Hamilton",
+    "currency": "USD",
+    "tax_amount": "34.17",
+    "total_amount": "375.87",
+    "line_items": [],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.9,
+      "due_date": 0.5,
+      "vendor_name": 0.97,
+      "customer_name": 0.95,
+      "currency": 0.96,
+      "tax_amount": 0.94,
+      "total_amount": 0.96
+    }
+  },
+  {
+    "filename": "s8.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9409,
+    "document_type": "invoice",
+    "invoice_number": "86883880",
+    "invoice_date": "2018-06-16",
+    "due_date": null,
+    "vendor_name": "Rhodes, Young and Yoder",
+    "customer_name": "Davis PLC",
+    "currency": "USD",
+    "tax_amount": "20.47",
+    "total_amount": "225.19",
+    "line_items": [
+      {
+        "description": "Unicorn Series Small Large Long Floor Carpet Area Rugs Various Size Soft Rug",
+        "quantity": "3.00",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "description": "Be 2Pack Soft Fluffy Faux Fur Plain Chair Cover Washable Shaggy Area Rugs Carpet",
+        "quantity": "2.00",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "description": "3D Starry sky Carpet Child Play Area Rug Kids Room Carpets Mat for Living Room",
+        "quantity": "2.00",
+        "unit_price": null,
+        "line_total": null
+      },
+      {
+        "description": "3pcs Faux Fur Seat Pads 30cm Round Cushions Fleece Floor Carpets Decorative",
+        "quantity": "1.00",
+        "unit_price": null,
+        "line_total": null
+      }
+    ],
+    "confidence": {
+      "document_type": 0.98,
+      "invoice_number": 0.98,
+      "invoice_date": 0.85,
+      "due_date": 0.6,
+      "vendor_name": 0.97,
+      "customer_name": 0.96,
+      "currency": 0.99,
+      "tax_amount": 0.96,
+      "total_amount": 0.96
+    }
+  },
+  {
+    "filename": "s9.pdf",
+    "source_type": "scanned_pdf",
+    "ocr_mean_confidence": 0.9133,
+    "document_type": "invoice",
+    "invoice_number": "63042822",
+    "invoice_date": "2014-06-04",
+    "due_date": null,
+    "vendor_name": "Ramirez and Sons",
+    "customer_name": "Harrison LLC",
+    "currency": "USD",
+    "tax_amount": "5152.80",
+    "total_amount": "56680.77",
+    "line_items": [],
+    "confidence": {
+      "document_type": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.85,
+      "due_date": 1.0,
+      "vendor_name": 0.97,
+      "customer_name": 0.95,
+      "currency": 0.99,
+      "tax_amount": 0.9,
+      "total_amount": 0.95
+    }
+  }
+]

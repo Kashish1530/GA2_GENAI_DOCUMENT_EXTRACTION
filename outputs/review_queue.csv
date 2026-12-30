@@ -1,0 +1,15 @@
+filename,field_name,extracted_value,confidence,source_type,reason
+d1.pdf,due_date,MISSING,0.50,digital_pdf,low_confidence
+d5.pdf,due_date,2026-03-13,0.70,digital_pdf,low_confidence;due_date_before_invoice_date
+d7.pdf,due_date,2026-09-07,0.98,digital_pdf,due_date_before_invoice_date
+d8.pdf,tax_amount,MISSING,0.60,digital_pdf,low_confidence;missing_tax_amount
+invoice_photo_4.jpg,due_date,MISSING,0.00,image,low_confidence
+invoice_photo_6.jpg,due_date,MISSING,0.50,image,low_confidence
+invoice_photo_6.jpg,customer_name,MISSING,0.40,image,low_confidence;missing_customer_name
+invoice_photo_7.jpg,customer_name,"704 Erika Route Dodsonbury, CA",0.60,image,low_confidence
+invoice_photo_8.jpg,due_date,MISSING,0.50,image,low_confidence
+s1.pdf,invoice_date,2016-09-07,0.60,scanned_pdf,low_confidence
+s10.pdf,invoice_date,2019-12-05,0.60,scanned_pdf,low_confidence
+s3.pdf,invoice_date,2012-04-06,0.60,scanned_pdf,low_confidence
+s7.pdf,due_date,MISSING,0.50,scanned_pdf,low_confidence
+s8.pdf,due_date,MISSING,0.60,scanned_pdf,low_confidence
